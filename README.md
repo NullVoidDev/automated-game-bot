@@ -59,3 +59,26 @@ Low Health model https://universe.roboflow.com/albion-edu-workspace/low_detector
 You can download the pre-compiled binary from my google drive 
 https://drive.google.com/drive/folders/1cSoGCpN0hpp1aY5-MlTe3TlO-C0Nj1lT?usp=sharing 
 
+### From Source
+1. Clone the repository and create a virtual environment (Python 3.11+):
+   ```bash
+   python -m venv .venv
+   # Windows:  .venv\Scripts\activate
+   # Linux/macOS:  source .venv/bin/activate
+   ```
+2. Install the dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Configure your Roboflow API keys. Copy `.env.example` to `.env` and fill in
+   your key(s):
+   ```bash
+   cp .env.example .env
+   ```
+   The keys are loaded automatically at runtime (via `python-dotenv`); they are
+   no longer hard-coded in the source.
+4. Launch the game, then run the bot:
+   ```bash
+   python main.py
+   ```
+

@@ -1,5 +1,4 @@
 import objectFinder as ob
-import time
 import window_info
 def detectObstacles(image):
     result = (ob.ALBION_OBSTACLE_MODEL.infer(image)[0].predictions)
@@ -80,28 +79,9 @@ class ManualObstacleImage():
             if detected.confidence > .5:
                 self.obstacleList.append(Obstacle(detected.confidence, detected.points))
 
-    def does_intersect(self,line):
+    def does_intersect(self, line):
         for obstacle in self.obstacleList:
             if obstacle.does_intersect(line):
                 return True
         return False
-class AutoObstacleImage():
-    def __init__(self,):
-        self.obstacleList = list()
-        self.timestamp = time.time()
-        for detected in detectObstacles(ob.screenshot()):
-            if detected.confidence > .5:
-                self.obstacleList.append(Obstacle(detected.confidence, detected.points))
-
-    def does_intersect(self,line):
-        for obstacle in self.obstacleList:
-            if obstacle.does_intersect(line):
-                return True
-        return False
-
-def constantObstacleScanning(imageStack, stack_lock, keep_scanning):
-    while keep_scanning[0]:
-        new_obstacle_image = AutoObstacleImage()
-        with stack_lock:
-            imageStack.append(new_obstacle_image)
 

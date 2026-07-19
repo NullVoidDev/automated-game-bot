@@ -1,4 +1,5 @@
 import math
+import os
 import random
 import uuid
 import pyautogui as gui
@@ -52,7 +53,9 @@ def saveTrainingScreenshot(folder=default_save_folder, image_name="", whole_scre
     global screenshot_counter
 
     image_name = f"{image_name}_{str(uuid.uuid4())}"
-    filename = f"training_data/{folder}/{image_name}.png"
+    save_folder = os.path.join("training_data", folder)
+    os.makedirs(save_folder, exist_ok=True)
+    filename = os.path.join(save_folder, f"{image_name}.png")
 
     screenshot = gui.screenshot() if whole_screen else window_info.albion_screenshot()
     screenshot.save(filename)

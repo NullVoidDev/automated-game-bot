@@ -1,6 +1,4 @@
 import keyboard
-import datetime
-import uuid
 import time
 import helper
 

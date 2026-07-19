@@ -1,0 +1,11 @@
+# Core dependencies for the Albion Online automated bot.
+# Versions are floor-pinned to the latest stable releases (checked 2026-07).
+# Install with:  pip install -r requirements.txt
+
+inference>=1.3.5          # Roboflow inference SDK (YOLOv11 model serving)
+onnxruntime>=1.27.0       # ONNX runtime backend used by inference
+PyAutoGUI>=0.9.54         # Mouse/keyboard automation and screenshots
+keyboard>=0.13.5          # Global hotkey detection
+PyGetWindow>=0.0.9        # Locating and measuring the game window
+Pillow>=12.3.0            # Image handling for screenshots
+python-dotenv>=1.0.1      # Loads Roboflow API keys from a local .env file

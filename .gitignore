@@ -1,0 +1,31 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables / secrets
+.env
+.env.local
+
+# Collected training data and screenshots
+training_data/
+bridgewatch_data/
+manual_data/
+
+# Model weights / caches
+*.onnx
+*.pt
+*.pth
+.inference_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

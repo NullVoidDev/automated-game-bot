@@ -1,4 +1,3 @@
-import random
 import threading as th
 import time
 
@@ -69,39 +68,3 @@ class RepeaterThread(ThreadHandler):
 
     def run_speed(self):
         return self.target_run_time[0]
-
-
-'''
-class ProcessHandler:
-    def __init__(self, name, count, target, args):
-        self.processes = list()
-        self.name = name
-        self.end = [False]
-        self.pause_thread = [False]
-        args = args + (self.pause_thread, self.end)
-        for i in range(0,count):
-            self.processes.append(mp.Process(target=target, args=args))
-
-    def start(self):
-        count = 0
-        for process in self.processes:
-            process.start()
-            count += 1
-            print(f"{self.name}#{count} process started")
-
-    def pause(self):
-        self.pause_thread[0] = True
-
-    def unpause(self):
-        self.pause_thread[0] = False
-
-    def switch(self):
-        self.pause_thread = not self.pause_thread
-
-    def join(self):
-        count = 0
-        for process in self.processes:
-            process.join()
-            count += 1
-            print(f"{self.name}#{count} process joined")
-'''
